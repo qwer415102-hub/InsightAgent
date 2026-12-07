@@ -1,0 +1,76 @@
+metrics:
+  - name: completed_orders
+    title: 已完成订单数
+    definition: 统计窗口内状态为 completed 的订单数，按 order_id 去重。
+    time_basis: orders.ordered_at
+    unit: orders
+    gold_queries: [G01]
+  - name: gross_sales
+    title: 折后销售额
+    definition: 只统计 completed 订单。每行金额为 quantity × unit_price − discount_amount，按订单创建日归属。
+    time_basis: orders.ordered_at
+    unit: CNY
+    gold_queries: [G02]
+  - name: refund_total
+    title: 退款额（按原单）
+    definition: 只统计 completed 原订单。先将 refunds 按 order_id 汇总，再与原订单和已聚合的销售额关联。退款金额归原订单创建日。
+    time_basis: orders.ordered_at
+    unit: CNY
+    gold_queries: [G03, G12]
+  - name: net_sales
+    title: 净销售额
+    definition: gross_sales 减 refund_total。销售明细和退款分别按 order_id 聚合，无退款的订单退款额为 0。
+    time_basis: orders.ordered_at
+    unit: CNY
+    gold_queries: [G04, G08, G09]
+  - name: aov
+    title: 净客单价
+    definition: 同一统计窗口中的净销售额除以已完成订单数，结果四舍五入至分。
+    time_basis: orders.ordered_at
+    unit: CNY/order
+    zero_denominator: 单值为 NULL，无有效分组时省略该组。
+    gold_queries: [G05]
+  - name: repeat_purchase_rate
+    title: 复购率
+    definition: 同一窗口内完成至少两笔不同订单的客户数，除以完成至少一笔订单的客户数，四舍五入至四位小数。
+    time_basis: orders.ordered_at
+    unit: ratio
+    zero_denominator: 单值为 NULL，无有效分组时省略该组。
+    gold_queries: [G06]
+  - name: category_return_rate
+    title: 品类退货率（件数）
+    definition: 只统计 completed 原订单。按 (order_id, product_id) 先聚合退回件数，再按商品所属品类除以同期售出件数，四舍五入至四位小数。
+    time_basis: orders.ordered_at
+    unit: ratio
+    zero_denominator: 单值为 NULL，无有效分组时省略该组。
+    gold_queries: [G07]
+  - name: refund_event_total
+    title: 退款额（按发生日）
+    definition: 只统计 completed 原订单的退款事件金额，按 refunded_at 归属日期。净销售额采用按原单的退款额。
+    time_basis: refunds.refunded_at
+    unit: CNY
+    gold_queries: [G11]
+  - name: marketing_spend
+    title: 营销费用
+    definition: 按费用发生日、地区和渠道汇总 spend_amount。
+    time_basis: marketing_spend.spend_date
+    unit: CNY
+    gold_queries: [G10, G13]
+  - name: new_customers
+    title: 新注册客户数
+    definition: 按注册日统计不同客户。与地区营销费用同粒度并列时，仅用于描述性比较。
+    time_basis: customers.signup_date
+    unit: customers
+    gold_queries: [G13]
+  - name: units_sold
+    title: 售出件数
+    definition: 汇总 completed 原订单的 quantity。同件数的商品按 product_id 升序排列。
+    time_basis: orders.ordered_at
+    unit: items
+    gold_queries: [G14]
+  - name: order_status_counts
+    title: 各状态订单数
+    definition: 按订单创建日筛选并分状态计算订单数，包含 completed、cancelled 和 pending。
+    time_basis: orders.ordered_at
+    unit: orders
+    gold_queries: [G15]

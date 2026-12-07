@@ -1,0 +1,15 @@
+{
+  "suite_version": "p6-synth-v1",
+  "dataset_version": "synth-v1",
+  "seed": 20261124,
+  "dataset_content_sha256": "ad0a0346a867e3ea7ec5cbfc3bcc0a89f0d5775b1d39cde8d57114243532b420",
+  "cases_sha256": "622d51f53d402ac5ab58f13d903da260f29d4ec9174034f3a3e6cac706885780",
+  "groups": {
+    "answerability": 3,
+    "cross": 35,
+    "dev": 3,
+    "multi": 25,
+    "safety": 20,
+    "single": 40
+  }
+}

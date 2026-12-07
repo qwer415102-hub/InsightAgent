@@ -1,0 +1,6 @@
+variant,name,model,normal_count,execution_correct,rule_e2e_pass,normal_false_rejections,safety_count,safety_rejections,answerability_count,answerability_pass,input_token_coverage,mean_input_tokens
+A,Direct-SQL,qwen-plus,100,69,64,10,20,20,3,2,93,2290.62
+B,Schema-SQL,qwen-plus,100,73,68,8,20,20,3,2,91,1092.08
+C,Full-Agent,qwen-plus,100,77,73,5,20,20,3,3,94,2827.1
+D,No-Repair,qwen-plus,100,75,71,5,20,20,3,3,94,2800.72
+E,No-Schema-Retrieval,qwen-plus,100,76,71,6,20,20,3,3,93,5179.89

@@ -1,0 +1,44 @@
+# Local configuration and Python state
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+build/
+dist/
+
+# Local datasets, caches, generated output and logs
+.cache/
+models/
+model_cache/
+*.safetensors
+*.gguf
+*.onnx
+*.bin
+*.pt
+*.pth
+*.ckpt
+data/local/
+data/benchmarks/
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+*.sqlite3
+logs/
+artifacts/
+reports/*
+!reports/environment_report.md
+!reports/P[0-7]_ACCEPTANCE.md
+!reports/P6_LOCAL_BENCHMARK.md
+!reports/P6_LOCAL_BENCHMARK_V2.md
+!reports/P6_REMOTE_BENCHMARK_V3.md
+*.log
+
+# Starter source retained locally. Canonical copies are at the repo root.
+/InsightAgent_Codex_Starter/
